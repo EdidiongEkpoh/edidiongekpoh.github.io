@@ -229,7 +229,39 @@
       <section id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Projects</h2>
         <p class="section-intro">The strip under each project highlights its important details.</p>
+    
+        <article class="project" aria-labelledby="p-hoop">
+          <div class="project-top">
+            <h3 id="p-hoop">Hoop Analytics</h3>
+            <span class="status"><span class="dot" aria-hidden="true"></span>Refreshes daily in season</span>
+          </div>
+          <p class="question">How do NBA teams and players compare through philosophical and personnel evolutions across the decade?</p>
+          <p>A six-page NBA dashboard covering the 2020-21 through 2025-26 seasons: league trends, team and player profiles, head-to-head comparisons, and a stat explorer. It runs on a tested dbt warehouse of about 1.7 million rows that Airflow refreshes and publishes every day of the season.</p>
 
+          <div class="pipeline">
+            <ol class="stages" aria-label="Hoop Analytics data pipeline">
+              <li class="stage"><span class="stage-role">Source</span><span class="stage-tool">nba_api</span></li>
+              <li class="stage"><span class="stage-role">Ingest</span><span class="stage-tool">Python, pandas, SQLAlchemy</span></li>
+              <li class="stage"><span class="stage-role">Store</span><span class="stage-tool">PostgreSQL</span></li>
+              <li class="stage"><span class="stage-role">Model</span><span class="stage-tool">dbt</span></li>
+              <li class="stage"><span class="stage-role">Publish</span><span class="stage-tool">Neon</span></li>
+              <li class="stage"><span class="stage-role">Serve</span><span class="stage-tool">Streamlit, Plotly</span></li>
+            </ol>
+            <p class="orchestrator">Orchestrated by <strong>Apache Airflow</strong>, all services run in <strong>Docker Compose</strong></p>
+          </div>
+
+          <ul class="highlights">
+            <li> Toggle stats between per game, per 36 minutes, and per 75/100 possessions, with percentiles compared to other players in the same season.</li>
+            <li>Produces shot charts, player tracking, Synergy play types, hustle and defensive matchup data, and on/off splits showing how a team performs with each player on the floor.</li>
+            <li>Incoming data must pass dbt tests to be showcased in the dashboard.</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="main" href="https://hoop-analytics-qhy32etanpqsvqpxwyjkez.streamlit.app/">Streamlit Dashboard</a>
+            <a class="main" href="https://github.com/EdidiongEkpoh/Hoop-Analytics">Code</a>
+          </div>
+        </article>
+        
         <article class="project" aria-labelledby="p-nyc">
           <div class="project-top">
             <h3 id="p-nyc">NYC 311 Service Requests</h3>
@@ -261,37 +293,7 @@
           </div>
         </article>
 
-        <article class="project" aria-labelledby="p-hoop">
-          <div class="project-top">
-            <h3 id="p-hoop">Hoop Analytics</h3>
-            <span class="status"><span class="dot" aria-hidden="true"></span>Refreshes daily in season</span>
-          </div>
-          <p class="question">How do NBA teams and players compare through philosophical and personnel evolutions across the decade?</p>
-          <p>A six-page NBA dashboard covering the 2020-21 through 2025-26 seasons: league trends, team and player profiles, head-to-head comparisons, and a stat explorer. It runs on a tested dbt warehouse of about 1.7 million rows that Airflow refreshes and publishes every day of the season.</p>
-
-          <div class="pipeline">
-            <ol class="stages" aria-label="Hoop Analytics data pipeline">
-              <li class="stage"><span class="stage-role">Source</span><span class="stage-tool">nba_api</span></li>
-              <li class="stage"><span class="stage-role">Ingest</span><span class="stage-tool">Python, pandas, SQLAlchemy</span></li>
-              <li class="stage"><span class="stage-role">Store</span><span class="stage-tool">PostgreSQL</span></li>
-              <li class="stage"><span class="stage-role">Model</span><span class="stage-tool">dbt</span></li>
-              <li class="stage"><span class="stage-role">Publish</span><span class="stage-tool">Neon</span></li>
-              <li class="stage"><span class="stage-role">Serve</span><span class="stage-tool">Streamlit, Plotly</span></li>
-            </ol>
-            <p class="orchestrator">Orchestrated by <strong>Apache Airflow</strong>, all services run in <strong>Docker Compose</strong></p>
-          </div>
-
-          <ul class="highlights">
-            <li>Can toggle stats between per game, per 36 minutes, and per 75/100 possessions with percentiles compared to other players in respective season.</li>
-            <li>Produces shot charts, player tracking, Synergy play types, hustle and defensive matchup data, and on/off splits showing how a team performs with each player on the floor.</li>
-            <li>Incoming data must pass dbt tests to be showcased in the dashboard.</li>
-          </ul>
-
-          <div class="project-links">
-            <a class="main" href="https://hoop-analytics-qhy32etanpqsvqpxwyjkez.streamlit.app/">Streamlit Dashboard</a>
-            <a class="main" href="https://github.com/EdidiongEkpoh/Hoop-Analytics">Code</a>
-          </div>
-        </article>
+        
         <article class="project" aria-labelledby="p-yt">
           <div class="project-top">
             <h3 id="p-yt">Sports YouTube Analytics</h3>
