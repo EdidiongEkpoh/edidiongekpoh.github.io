@@ -255,12 +255,44 @@
           <ul class="highlights">
             <li>Uses federal reporting rules to identify trials likely required to post results and classifies each as on time, late, or unreported via SQL/DBT.</li>
             <li>Kept an append-only history of all available trial records to track changes over time.</li>
-            <li>Mapped trial sites to counties and ranked conditions based disparity between disease burden and active trial sites.</li>
+            <li>Mapped trial sites to counties and ranked conditions based on disparity between disease burden and active trial sites.</li>
           </ul>
 
           <div class="project-links">
             <a class="main" href="https://public.tableau.com/app/profile/edidiong.ekpoh8227/viz/ClinicalTrialTransparency/Overview">Tableau Dashboard</a>
             <a class="main" href="https://github.com/edidiong/ctgov">GitHub Repository</a>
+        </article>
+
+                <article class="project" aria-labelledby="p-nyc">
+          <div class="project-top">
+            <h3 id="p-nyc">NYC 311</h3>
+            <span class="status"><span class="dot" aria-hidden="true"></span>Updates every 6 hours</span>
+          </div>
+          <p class="question">How fast does New York respond to 311 requests, where is it slow, and which open requests are already running late?</p>
+          <p>A cloud lakehouse of 10M+ NYC 311 service requests, from noise complaints to broken heat. It compares response times across boroughs and community districts, separates seasonal patterns from real trends, and uses machine learning to forecast demand and flag overdue requests.</p>
+
+          <div class="pipeline">
+            <ol class="stages" aria-label="NYC 311 data pipeline">
+              <li class="stage"><span class="stage-role">Source</span><span class="stage-tool">NYC Open Data (Socrata)</span></li>
+              <li class="stage"><span class="stage-role">Ingest</span><span class="stage-tool">Python</span></li>
+              <li class="stage"><span class="stage-role">Store</span><span class="stage-tool">Databricks (Delta, Unity Catalog)</span></li>
+              <li class="stage"><span class="stage-role">Model</span><span class="stage-tool">dbt</span></li>
+              <li class="stage"><span class="stage-role">Predict</span><span class="stage-tool">LightGBM, XGBoost</span></li>
+              <li class="stage"><span class="stage-role">Publish</span><span class="stage-tool">Tableau Public, Power BI</span></li>
+            </ol>
+            <p class="orchestrator">Orchestrated by <strong>GitHub Actions</strong>: incremental ingest, Lakeflow bronze/silver upserts, and a tested dbt build every six hours; models retrain daily in <strong>Databricks</strong></p>
+          </div>
+
+          <ul class="highlights">
+            <li>Loads only new and changed records each run and keeps one current row per request with change data capture, with a resumable month-by-month backfill.</li>
+            <li>Forecasts daily request volume 28 days ahead with an uncertainty band, and a survival model predicts each request's expected close time to flag overdue work and compare boroughs fairly.</li>
+            <li>A four-tab dashboard (Overview, Geography, Seasonality, Backlog) puts model output beside the metrics, with filters by borough, agency, complaint type, and date.</li>
+          </ul>
+
+          <div class="project-links">
+            <a class="main" href="https://public.tableau.com/app/profile/edidiong.ekpoh8227/viz/NYC311Dashboard_17974512109970/Overview?publish=yes">Tableau Dashboard</a>
+            <a class="main" href="https://github.com/EdidiongEkpoh/NYC-311">Code</a>
+          </div>
         </article>
         <article class="project" aria-labelledby="p-hoop">
           <div class="project-top">
@@ -270,6 +302,7 @@
           <p class="question">How do NBA teams and players compare through philosophical and personnel evolutions across the decade?</p>
           <p>A six-page NBA dashboard covering the 2020-21 through 2025-26 seasons: league trends, team and player profiles, head-to-head comparisons, and a stat explorer. It runs on a tested dbt warehouse of about 1.7 million rows that Airflow refreshes and publishes every day of the season.</p>
 
+          
           <div class="pipeline">
             <ol class="stages" aria-label="Hoop Analytics data pipeline">
               <li class="stage"><span class="stage-role">Source</span><span class="stage-tool">nba_api</span></li>
@@ -293,38 +326,6 @@
             <a class="main" href="https://github.com/EdidiongEkpoh/Hoop-Analytics">GitHub Repository</a>
           </div>
         </article>
-        
-        <article class="project" aria-labelledby="p-nyc">
-          <div class="project-top">
-            <h3 id="p-nyc">NYC 311 Service Requests</h3>
-            <span class="status"><span class="dot" aria-hidden="true"></span>Updates daily</span>
-          </div>
-          <p class="question">What drives response time and complaint volume across New York City?</p>
-          <p>An analysis of NYC's 311 requests, from noise complaints to broken heat, looking at whether response speed varies by borough and community board, and which volume patterns are seasonal versus genuine trends.</p>
-
-          <div class="pipeline">
-            <ol class="stages" aria-label="NYC 311 data pipeline">
-              <li class="stage"><span class="stage-role">Source</span><span class="stage-tool">NYC Open Data (Socrata)</span></li>
-              <li class="stage"><span class="stage-role">Ingest</span><span class="stage-tool">Python</span></li>
-              <li class="stage"><span class="stage-role">Store</span><span class="stage-tool">Partitioned Parquet</span></li>
-              <li class="stage"><span class="stage-role">Model</span><span class="stage-tool">dbt + DuckDB</span></li>
-              <li class="stage"><span class="stage-role">Publish</span><span class="stage-tool">Tableau Public</span></li>
-            </ol>
-            <p class="orchestrator">Scheduled and tested by <strong>GitHub Actions</strong>: daily ingestion and dbt build on every push</p>
-          </div>
-
-          <ul class="highlights">
-            <li>Monthly checkpoints to eliminate large backfills.</li>
-            <li>Tests split by severity. Duplicate or null keys fail the build, like close dates before open dates, raise warnings.</li>
-            <li>The dashboard only after the data passes dbt build/tests. A freshness check confirms the daily job is still running.</li>
-          </ul>
-
-          <div class="project-links">
-            <a class="main" href="https://public.tableau.com/app/profile/edidiong.ekpoh8227/viz/NYC311_Analytics/NYC311ServiceRequestsDashboard_1">Tableau Dashboard</a>
-            <a href="https://github.com/EdidiongEkpoh/NYC-311-Analytics">GitHub Repository</a>
-          </div>
-        </article>
-
         
         <article class="project" aria-labelledby="p-yt">
           <div class="project-top">
@@ -373,7 +374,7 @@
         <h2 id="contact-title">Get in touch</h2>
         <p class="section-intro">I'm open to data analyst and analytics engineering roles. Feel free to email me and/or connect with me on LinkedIn!</p>
         <div class="contact-links">
-          <a class="btn btn-primary" href="euekpoh@gmail.com">Email</a>
+          <a class="btn btn-primary" href="mailto:euekpoh@gmail.com">Email</a>
           <a class="btn btn-plain" href="https://github.com/EdidiongEkpoh">GitHub</a>
           <a class="btn btn-plain" href="https://www.linkedin.com/in/edidiongekpoh/">LinkedIn</a>
           <a class="btn btn-plain" href="https://public.tableau.com/app/profile/edidiong.ekpoh8227">Tableau Public</a>
@@ -718,10 +719,11 @@
         <p class="section-intro">What I've used across these projects, grouped by each phase of the project.</p>
         <div class="tool-grid">
           <div><h3>Extraction</h3><p>Python, pandas, SQLAlchemy, REST APIs (Socrata, YouTube, nba_api)</p></div>
-          <div><h3>Storage</h3><p>PostgreSQL, BigQuery, DuckDB, Parquet</p></div>
+          <div><h3>Storage</h3><p>Databricks (Delta Lake, Unity Catalog), PostgreSQL, BigQuery</p></div>
           <div><h3>Modeling and testing</h3><p>SQL, dbt</p></div>
+          <div><h3>Machine learning</h3><p>LightGBM, XGBoost, SHAP, MLflow</p></div>
           <div><h3>Orchestration</h3><p>Apache Airflow, GitHub Actions, Docker</p></div>
-          <div><h3>Visualization</h3><p>Tableau, Streamlit</p></div>
+          <div><h3>Visualization</h3><p>Tableau, Power BI, Streamlit</p></div>
         </div>
       </section>
 
@@ -729,7 +731,7 @@
         <h2 id="contact-title">Get in touch</h2>
         <p class="section-intro">I'm open to data analyst and analytics engineering roles. Feel free to email me and/or connect with me on LinkedIn!</p>
         <div class="contact-links">
-          <a class="btn btn-primary" href="euekpoh@gmail.com">Email</a>
+          <a class="btn btn-primary" href="mailto:euekpoh@gmail.com">Email</a>
           <a class="btn btn-plain" href="https://github.com/EdidiongEkpoh">GitHub</a>
           <a class="btn btn-plain" href="https://www.linkedin.com/in/edidiongekpoh/">LinkedIn</a>
           <a class="btn btn-plain" href="https://public.tableau.com/app/profile/edidiong.ekpoh8227">Tableau Public</a>
